@@ -21,22 +21,41 @@ function showQr(row) {
       ${row.is_active ? '' : '<p><span class="badge-wf off">Inactive: scans will be rejected</span></p>'}</div>
       <div class="modal-actions"><button type="button" class="btn-wf btn-ghost" data-dl>Download PNG</button><button type="button" class="btn-wf btn-primary-wf" data-print>Print</button></div>`,
   });
- m.el.querySelector('[data-dl]').addEventListener('click', async () => {
-  const url = dataUrl(), name = `qr-${row.qr_code}.png`;
-  // Phones (especially iPhone): open the share sheet, then choose "Save Image".
-  if (matchMedia('(pointer: coarse)').matches && navigator.canShare) {
-    try {
-      const file = new File([await (await fetch(url)).blob()], name, { type: 'image/png' });
-      if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); return; }
-    } catch (e) { if (e?.name === 'AbortError') return; }
-  }
-  const a = document.createElement('a'); a.href = url; a.download = name;
-  document.body.appendChild(a); a.click(); a.remove();
-});
+
+  // Draw the QR code
+  const box = m.el.querySelector('#qrBox');
+  new window.QRCode(box, { text: url, width: 240, height: 240, correctLevel: window.QRCode.CorrectLevel.M });
+
+  // QR image with a white quiet-zone border so it scans reliably on any background
+  const dataUrl = () => {
+    const src = box.querySelector('canvas');
+    if (!src) return box.querySelector('img')?.src;
+    const pad = 32, c = document.createElement('canvas');
+    c.width = src.width + pad * 2; c.height = src.height + pad * 2;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.drawImage(src, pad, pad);
+    return c.toDataURL('image/png');
+  };
+
+  // Download (phones open the share sheet → "Save Image"; desktop downloads normally)
+  m.el.querySelector('[data-dl]').addEventListener('click', async () => {
+    const img = dataUrl(), name = `qr-${row.qr_code}.png`;
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare) {
+      try {
+        const file = new File([await (await fetch(img)).blob()], name, { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); return; }
+      } catch (e) { if (e?.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a'); a.href = img; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  // Print
   m.el.querySelector('[data-print]').addEventListener('click', () => {
     const w = window.open('', '_blank');
     if (!w) { toast('Allow pop-ups for this site to print.', 'error'); return; }
-    w.document.write(`<!doctype html><html><head><title>QR ${esc(row.qr_code)}</title><style>body{font-family:Arial,sans-serif;text-align:center;padding:30px}img{width:70mm;height:70mm}h1{font-size:20px;margin:0 0 12px}p{margin:6px 0}</style></head><body><h1>FTMK WayFinder</h1><img src="${dataUrl()}" alt="QR code"><p><strong>${esc(row.label || 'Checkpoint')}</strong></p><p>Scan to set your current location</p><p style="font-size:11px;color:#555">${esc(row.qr_code)}</p><script>window.onload=function(){window.print()}<\/script></body></html>`);
+    w.document.write(`<!doctype html><html><head><title>QR ${esc(row.qr_code)}</title><style>body{font-family:Arial,sans-serif;text-align:center;padding:30px;background:#fff}img{width:70mm;height:70mm}h1{font-size:20px;margin:0 0 12px}p{margin:6px 0}</style></head><body><h1>FTMK WayFinder</h1><img src="${dataUrl()}" alt="QR code"><p><strong>${esc(row.label || 'Checkpoint')}</strong></p><p>Scan to set your current location</p><p style="font-size:11px;color:#555">${esc(row.qr_code)}</p><script>window.onload=function(){window.print()}<\/script></body></html>`);
     w.document.close();
   });
 }
@@ -52,7 +71,7 @@ export const TABLES = {
     columns: [
       { key: 'level_no', label: 'Level number', type: 'number', required: true, step: 1 },
       { key: 'name', label: 'Name', type: 'text', required: true, placeholder: 'Level 1', maxlength: 50 },
-      { key: 'plan_svg', label: 'Floor-plan file', type: 'text', placeholder: 'assets/floors/level-1.png', help: 'Path or URL of the image exported from the official FTMK PnP plan. Route coordinates use a 1308 × 925 grid over this image.' },
+      { key: 'plan_svg', label: 'Floor-plan file', type: 'text', placeholder: 'assets/floors/level-1.jpg', help: 'Path or URL of the image exported from the official FTMK PnP plan. Route coordinates use a 1308 × 925 grid over this image.' },
     ],
     validate(p) { if (!Number.isInteger(p.level_no) || p.level_no < 1) throw new Error('Level number must be a whole number above 0.'); },
     rowActions: [{ label: 'View plan', icon: 'map', show: (r) => !!r.plan_svg, run: (r) => window.open(assetUrl(r.plan_svg), '_blank', 'noopener') }],
