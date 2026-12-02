@@ -1,6 +1,16 @@
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
-import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
-export const configured = !SUPABASE_URL.startsWith('PASTE');
-export const sb = createClient(configured ? SUPABASE_URL : 'https://invalid.local', configured ? SUPABASE_KEY : 'x');
-// role used for usage logs; computed by the database, never trusted from the client
-export async function logUsage(row) { const { data } = await sb.rpc('current_user_type'); await sb.from('navigation_logs').insert({ ...row, user_type: data || 'guest' }); }
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
+
+export const isConfigured =
+  typeof SUPABASE_URL === 'string' && SUPABASE_URL.startsWith('https://') &&
+  typeof SUPABASE_PUBLISHABLE_KEY === 'string' && SUPABASE_PUBLISHABLE_KEY.length > 20 &&
+  !SUPABASE_PUBLISHABLE_KEY.startsWith('PASTE_');
+
+export const supabase = isConfigured
+  ? createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } })
+  : null;
+
+export function db() {
+  if (!supabase) throw new Error('Supabase is not configured yet. Paste your Project URL and Publishable Key into js/config.js.');
+  return supabase;
+}

@@ -1,0 +1,48 @@
+.grid-2 { display: grid; gap: 16px; margin-bottom: 16px; }
+.grid-2 > .card-wf { margin-bottom: 0; }
+
+@media (max-width: 359.98px) {
+  .brand-text { font-size: 0.9rem; }
+  .route-summary { grid-template-columns: 1fr 1fr; }
+  .container-wf { padding-left: 12px; padding-right: 12px; }
+}
+
+@media (min-width: 576px) {
+  .action-grid { grid-template-columns: 1fr 1fr; }
+  .stat-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero { padding: 30px; }
+  .hero h1 { font-size: 2rem; }
+  .modal-backdrop-wf { align-items: center; }
+}
+
+/* Mobile: wide tables become stacked cards */
+@media (max-width: 767.98px) {
+  .table-wf thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .table-wf tr { display: block; border: 1px solid var(--wf-border); border-radius: 14px; padding: 4px 12px; margin-bottom: 10px; background: #fff; }
+  .table-wf td { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--wf-border); text-align: right; }
+  .table-wf td::before { content: attr(data-label); font-weight: 600; color: var(--wf-muted); text-align: left; flex: none; max-width: 45%; }
+  .table-wf td:last-child { border-bottom: 0; }
+  .table-wf td.row-actions { justify-content: flex-start; }
+  .table-wf td.row-actions::before { content: none; }
+  .table-wf tbody tr:hover td { background: none; }
+  .page-head .btn-row { width: 100%; }
+}
+
+@media (min-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .container-wf { padding: 28px 24px 56px; }
+}
+
+@media (min-width: 992px) {
+  .nav-grid { display: grid; grid-template-columns: 390px 1fr; gap: 20px; align-items: start; }
+  .nav-grid .map-col { position: sticky; top: calc(var(--topbar-h) + 16px); }
+  .stat-grid { grid-template-columns: repeat(4, 1fr); }
+
+  /* Admin: persistent navy sidebar that can be hidden */
+  .layout-admin .drawer { top: var(--topbar-h); width: var(--sidebar-w); transform: none; visibility: visible; box-shadow: none; }
+  .layout-admin .drawer-head { display: none; }
+  .layout-admin main { margin-left: var(--sidebar-w); width: auto; max-width: none; transition: margin 0.25s ease; }
+  .layout-admin.sidebar-collapsed .drawer { transform: translateX(-102%); visibility: hidden; }
+  .layout-admin.sidebar-collapsed main { margin-left: 0; }
+  .layout-admin .drawer-backdrop { display: none !important; }
+}

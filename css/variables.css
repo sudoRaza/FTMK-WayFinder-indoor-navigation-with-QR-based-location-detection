@@ -1,2 +1,32 @@
-:root{--navy-900:#0F1624;--navy-700:#273B5E;--yellow:#FFD43B;--sky:#8DC8EA;--bg:#F5F6FA;--white:#fff;
---text:#0F1624;--muted:#5B6B85;--border:#E1E6F0;--danger:#DC2626;--glass:rgba(255,255,255,.78);--radius:16px}
+/* Palette 02 — Deep Navy × Lemon Yellow. Tune colours here only. */
+:root {
+  --wf-navy-950: #111827;
+  --wf-navy-800: #253858;
+  --wf-navy-700: #2f4a73;
+  --wf-yellow: #FFD43B;
+  --wf-yellow-hover: #F5C518;
+  --wf-yellow-soft: #FFF4C2;
+  --wf-sky: #8EC5E8;
+  --wf-sky-soft: #E3F1FA;
+  --wf-cloud: #F5F7FB;
+  --wf-white: #FFFFFF;
+  --wf-border: #E5EAF3;
+  --wf-text: #1E293B;
+  --wf-muted: #64748B;
+  --wf-danger: #DC2626;
+  --wf-danger-soft: #FEF2F2;
+  --wf-success: #15803D;
+  --wf-success-soft: #DCFCE7;
+  --wf-glass: rgba(255, 255, 255, 0.72);
+  --wf-glass-border: rgba(255, 255, 255, 0.7);
+
+  --wf-radius: 18px;
+  --wf-radius-sm: 12px;
+  --wf-shadow: 0 10px 30px rgba(17, 24, 39, 0.07);
+  --wf-shadow-lg: 0 24px 60px rgba(17, 24, 39, 0.2);
+  --wf-font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --topbar-h: 64px;
+  --sidebar-w: 272px;
+  --tap: 44px;
+}

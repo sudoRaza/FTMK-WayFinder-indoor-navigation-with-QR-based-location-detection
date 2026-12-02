@@ -1,5 +1,53 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Route · FTMK WayFinder</title>
-<link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/style.css"></head><body>
-<header class="top"><a class="icon-btn" href="index.html" aria-label="Back" style="display:grid;place-items:center;text-decoration:none">←</a><strong>Your <span class="accent">route</span></strong></header>
-<main class="wrap"><section class="card"><p id="msg" role="status">Loading…</p><ol id="steps"></ol></section><div id="maps" class="wrap" style="padding:0"></div></main>
-<script type="module" src="js/navigation.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#111827">
+<title>Find a route · FTMK WayFinder</title>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="app-header"></div>
+<main id="main" class="container-wf">
+  <div class="page-head"><div><h1 class="page-title">Find a route</h1><p class="text-muted-wf m-0">Set where you are, choose where to go, then follow the highlighted path.</p></div></div>
+  <div id="navApp" class="nav-grid">
+    <div class="controls-col">
+      <section class="card-wf glass status-card" id="startCard" aria-labelledby="startH">
+        <div class="kv-label" id="startH"><span class="dot"></span>Current location</div>
+        <div class="status-value" id="startLabel">Not set</div>
+        <div class="small text-muted-wf" id="startMeta"></div>
+        <div class="btn-row mt-3"><a class="btn-wf btn-accent-wf btn-sm-wf" id="scanLink" href="scan-qr.html"><span data-icon="qr"></span>Scan QR</a><button type="button" class="btn-wf btn-ghost btn-sm-wf" id="clearStart" hidden>Clear</button></div>
+        <label class="form-label mt-3" for="startSelect">Or select manually</label>
+        <select id="startSelect" class="form-select"><option>Loading…</option></select>
+      </section>
+      <section class="card-wf glass" aria-labelledby="destH">
+        <div class="kv-label" id="destH">Destination</div>
+        <div class="search-wrap mt-2">
+          <div class="search-field"><span data-icon="search"></span><input id="destInput" type="search" placeholder="Room, lab, lecture room, lecturer…" aria-label="Search for a destination" autocomplete="off" enterkeyhint="search"></div>
+          <ul id="destResults" class="result-list" hidden></ul>
+        </div>
+        <div id="destCard" class="mt-3" hidden></div>
+      </section>
+      <div id="routeMsg" class="mb-3" aria-live="polite"></div>
+      <button type="button" class="btn-wf btn-primary-wf btn-lg-wf w-100" id="findBtn"><span data-icon="route"></span>Find route</button>
+      <section class="card-wf glass mt-3" id="stepsCard" hidden aria-labelledby="stepsH">
+        <h2 class="h6" id="stepsH">Directions</h2>
+        <ol class="steps" id="steps"></ol>
+      </section>
+    </div>
+    <div class="map-col">
+      <section class="card-wf glass" aria-labelledby="mapH">
+        <h2 class="visually-hidden" id="mapH">Route map</h2>
+        <div id="routeSummary" class="route-summary" hidden></div>
+        <div id="floorTabs" class="floor-tabs" role="tablist" aria-label="Floors"></div>
+        <div id="mapHost"></div>
+        <p class="small text-muted-wf mt-2 mb-0">Drag to move, pinch or scroll to zoom. Background: official FTMK floor plan (Unit Teknikal dan Makmal FTMK).</p>
+      </section>
+    </div>
+  </div>
+</main>
+<script type="module" src="js/navigation.js"></script>
+</body>
+</html>
