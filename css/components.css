@@ -226,3 +226,5 @@ fieldset legend.form-label { font-size: 0.9rem; }
   .drawer, .toast-wf { transition: none; }
   html { scroll-behavior: auto; }
 }
+
+#reader video { width: 100% !important; height: auto !important; display: block; border-radius: 16px; }
