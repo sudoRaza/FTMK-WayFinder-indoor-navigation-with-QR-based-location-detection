@@ -21,12 +21,18 @@ function showQr(row) {
       ${row.is_active ? '' : '<p><span class="badge-wf off">Inactive: scans will be rejected</span></p>'}</div>
       <div class="modal-actions"><button type="button" class="btn-wf btn-ghost" data-dl>Download PNG</button><button type="button" class="btn-wf btn-primary-wf" data-print>Print</button></div>`,
   });
-  const box = m.el.querySelector('#qrBox');
-  new window.QRCode(box, { text: url, width: 240, height: 240, correctLevel: window.QRCode.CorrectLevel.M });
-  const dataUrl = () => box.querySelector('canvas')?.toDataURL('image/png') || box.querySelector('img')?.src;
-  m.el.querySelector('[data-dl]').addEventListener('click', () => {
-    const a = document.createElement('a'); a.href = dataUrl(); a.download = `qr-${row.qr_code}.png`; a.click();
-  });
+ m.el.querySelector('[data-dl]').addEventListener('click', async () => {
+  const url = dataUrl(), name = `qr-${row.qr_code}.png`;
+  // Phones (especially iPhone): open the share sheet, then choose "Save Image".
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare) {
+    try {
+      const file = new File([await (await fetch(url)).blob()], name, { type: 'image/png' });
+      if (navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); return; }
+    } catch (e) { if (e?.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+});
   m.el.querySelector('[data-print]').addEventListener('click', () => {
     const w = window.open('', '_blank');
     if (!w) { toast('Allow pop-ups for this site to print.', 'error'); return; }

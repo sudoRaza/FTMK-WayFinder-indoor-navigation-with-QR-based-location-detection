@@ -59,16 +59,17 @@ async function startCamera() {
   if (problem) { status('error', problem); return; }
   $('#resultCard').hidden = true;
   scanner ??= new window.Html5Qrcode('reader', { verbose: false, formatsToSupport: [window.Html5QrcodeSupportedFormats.QR_CODE], experimentalFeatures: { useBarCodeDetectorIfSupported: true } });
-  const config = { fps: 10, qrbox: (w, h) => { const s = Math.max(160, Math.floor(Math.min(w, h) * 0.7)); return { width: s, height: s }; } };
+  // No qrbox: scan the WHOLE camera frame, at HD resolution, with continuous focus where supported.
+  const hd = { fps: 15, videoConstraints: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 }, advanced: [{ focusMode: 'continuous' }] } };
   status('info', 'Requesting camera permission…');
   try {
-    await scanner.start({ facingMode: 'environment' }, config, onDecoded, () => {});
+    await scanner.start({ facingMode: 'environment' }, hd, onDecoded, () => {});
   } catch (first) {
     try {
       const cams = await window.Html5Qrcode.getCameras();
       if (!cams.length) throw first;
       const back = cams.find((c) => /back|rear|environment/i.test(c.label)) || cams[cams.length - 1];
-      await scanner.start(back.id, config, onDecoded, () => {});
+      await scanner.start(back.id, { fps: 15 }, onDecoded, () => {});
     } catch (e) { setScanning(false); status('error', cameraError(e)); return; }
   }
   setScanning(true);
