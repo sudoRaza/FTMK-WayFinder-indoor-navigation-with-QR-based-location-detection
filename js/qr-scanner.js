@@ -58,7 +58,7 @@ async function startCamera() {
   const problem = supportProblem();
   if (problem) { status('error', problem); return; }
   $('#resultCard').hidden = true;
-  scanner ??= new window.Html5Qrcode('reader', { verbose: false });
+  scanner ??= new window.Html5Qrcode('reader', { verbose: false, formatsToSupport: [window.Html5QrcodeSupportedFormats.QR_CODE], experimentalFeatures: { useBarCodeDetectorIfSupported: true } });
   const config = { fps: 10, qrbox: (w, h) => { const s = Math.max(160, Math.floor(Math.min(w, h) * 0.7)); return { width: s, height: s }; } };
   status('info', 'Requesting camera permission…');
   try {
