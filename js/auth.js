@@ -33,7 +33,7 @@ export async function signIn(email, password) {
   return data;
 }
 
-// Role is NOT sent: the database always creates new accounts as 'student' (see migration 001).
+// Role is NOT sent: the database sets it from the email domain (see migration 003).
 export async function signUp({ fullName, email, password }) {
   const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: fullName }, emailRedirectTo: rootUrl('login.html') } });
   if (error) throw error;

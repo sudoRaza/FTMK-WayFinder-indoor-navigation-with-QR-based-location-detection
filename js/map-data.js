@@ -43,7 +43,8 @@ export function searchAll(locs, staff, query, limit = 12) {
   const out = [];
   for (const l of locs) {
     const hay = norm([l.room_code, l.name_en, l.name_ms, `block ${l.block}`, `blok ${l.block}`, LOCATION_TYPES[l.location_type], l.location_type?.replace('_', ' ')].join(' | '));
-    if (!tokens.every((t) => hay.includes(t))) continue;
+        const words = hay.split(' ');
+    if (!tokens.every((t) => (t.length === 1 ? words.includes(t) : hay.includes(t)))) continue;
     let score = 0;
     const code = norm(l.room_code);
     if (code && code === q) score += 100;
