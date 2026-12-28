@@ -228,3 +228,17 @@ fieldset legend.form-label { font-size: 0.9rem; }
 }
 
 #reader video { width: 100% !important; height: auto !important; display: block; border-radius: 16px; }
+
+/* Password meter */
+.pw-meter { margin-top: 8px; font-size: 0.82rem; color: var(--wf-muted); }
+.pw-bar { height: 6px; border-radius: 999px; background: var(--wf-border); overflow: hidden; }
+.pw-bar span { display: block; height: 100%; width: 0; transition: width 0.2s; }
+.pw-meter[data-level="1"] .pw-bar span { width: 25%; background: var(--wf-danger); }
+.pw-meter[data-level="2"] .pw-bar span { width: 50%; background: #B45309; }
+.pw-meter[data-level="3"] .pw-bar span { width: 75%; background: var(--wf-navy-800); }
+.pw-meter[data-level="4"] .pw-bar span { width: 100%; background: var(--wf-success); }
+.pw-label { font-weight: 700; min-height: 1.3em; margin-top: 4px; }
+.pw-meter ul { list-style: none; margin: 0; padding: 0; }
+.pw-meter li::before { content: "○ "; }
+.pw-meter li.ok { color: var(--wf-success); }
+.pw-meter li.ok::before { content: "✓ "; }

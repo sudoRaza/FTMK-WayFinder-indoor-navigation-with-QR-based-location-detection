@@ -1,7 +1,7 @@
 import { initLayout, confirmLogout, ROLE_LABEL } from './layout.js';
 import { requireRole } from './guards.js';
 import { db, supabase } from './supabase-client.js';
-import { $, esc, toast, friendlyError, setBusy, fmtDateTime } from './utils.js';
+import { $, esc, toast, friendlyError, setBusy, fmtDateTime, passwordProblem, mountPasswordMeter } from './utils.js';
 import { icon } from './icons.js';
 
 await initLayout({ active: 'profile' });
@@ -16,7 +16,6 @@ function init() {
         <div class="mb-3"><label class="form-label" for="pName">Full name</label><input id="pName" name="full_name" class="form-control" required minlength="2" maxlength="100" value="${esc(p.full_name)}"></div>
         <div class="mb-3"><label class="form-label" for="pEmail">Email</label><input id="pEmail" class="form-control" value="${esc(p.email)}" readonly></div>
         <p class="small mb-3">Role: <span class="role-badge role-${p.role}">${ROLE_LABEL[p.role]}</span> · Member since ${fmtDateTime(p.created_at)}</p>
-        ${p.role === 'student' ? '<p class="small text-muted-wf">Are you a lecturer? Ask the FTMK WayFinder administrator to verify your account and change your role.</p>' : ''}
         <button type="submit" class="btn-wf btn-primary-wf">Save name</button>
       </form></section>
     <section class="card-wf glass" id="pwCard" aria-labelledby="pwH"><h2 class="h6" id="pwH">Change password</h2>
@@ -30,6 +29,7 @@ function init() {
     <button type="button" class="btn-wf btn-danger-wf" id="logoutBtn2">${icon('logout')}Log out</button></section>`;
 
   $('#logoutBtn2').addEventListener('click', confirmLogout);
+  mountPasswordMeter($('#pPw'));
 
   $('#nameForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -51,7 +51,8 @@ function init() {
     const f = e.currentTarget;
     if (!f.checkValidity()) { f.reportValidity(); return; }
     const pw = f.elements.password.value;
-    if (!/[A-Za-z]/.test(pw) || !/\d/.test(pw)) { toast('Use at least 8 characters with a letter and a number.', 'error'); return; }
+    const problem = passwordProblem(pw);
+    if (problem) { toast(problem, 'error'); return; }
     if (pw !== f.elements.password2.value) { toast('The two passwords do not match.', 'error'); return; }
     const btn = f.querySelector('[type=submit]');
     setBusy(btn, true, 'Updating…');

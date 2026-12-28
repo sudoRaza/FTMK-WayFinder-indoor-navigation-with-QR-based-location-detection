@@ -13,11 +13,11 @@
 <main id="main" class="container-wf">
   <section class="card-wf glass auth-card">
     <h1 class="page-title">Create an account</h1>
-    <p class="text-muted-wf">New accounts start as <strong>Student</strong>. Lecturers: register here, then ask the FTMK WayFinder administrator to verify you and switch your role to Lecturer.</p>
+   <p class="text-muted-wf">Use your UTeM email. Your role is set automatically from it.</p>
     <form id="registerForm" novalidate>
       <div class="mb-3"><label class="form-label" for="full_name">Full name</label><input id="full_name" name="full_name" class="form-control" required minlength="2" maxlength="100" autocomplete="name"></div>
-      <div class="mb-3"><label class="form-label" for="email">Email</label><input type="email" id="email" name="email" class="form-control" required autocomplete="email"></div>
-      <div class="mb-3"><label class="form-label" for="password">Password</label><input type="password" id="password" name="password" class="form-control" required minlength="8" autocomplete="new-password"><div class="form-text">At least 8 characters, with a letter and a number.</div></div>
+      <div class="mb-3"><label class="form-label" for="email">UTeM email</label><input type="email" id="email" name="email" class="form-control" required autocomplete="email" aria-describedby="roleHint"><div id="roleHint" class="form-text" aria-live="polite"></div></div>
+<div class="mb-3"><label class="form-label" for="password">Password</label><input type="password" id="password" name="password" class="form-control" required minlength="8" autocomplete="new-password"></div>
       <div class="mb-3"><label class="form-label" for="password2">Confirm password</label><input type="password" id="password2" name="password2" class="form-control" required minlength="8" autocomplete="new-password"></div>
       <div id="registerError" class="form-error" role="alert" hidden></div>
       <button type="submit" id="registerBtn" class="btn-wf btn-primary-wf btn-lg-wf w-100">Create account</button>

@@ -33,6 +33,7 @@ export function friendlyError(err) {
   if (code === '23505' || /duplicate key/i.test(m)) return 'A record with the same unique value already exists.' + (err?.details ? ` (${err.details})` : '');
   if (code === '23503') return 'This record is linked to other data (or refers to a record that does not exist), so the change was blocked.';
   if (code === '23514') return 'A value breaks a database rule: ' + m;
+  if (/Database error saving new user/i.test(m)) return 'The account could not be created. Use your UTeM email (@student.utem.edu.my or @utem.edu.my).';
   return m;
 }
 
@@ -143,4 +144,45 @@ export function downloadText(name, text, mime = 'text/csv;charset=utf-8') {
   a.href = URL.createObjectURL(new Blob([text], { type: mime }));
   a.download = name; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+/* ---------- UTeM email + password rules (database checks the email again: migration 003) ---------- */
+export const normEmail = (v) => String(v ?? '').trim().toLowerCase();
+export function roleForEmail(v) {
+  const e = normEmail(v);
+  if (/^[a-z][0-9]{6,12}@student\.utem\.edu\.my$/.test(e)) return 'student';
+  if (/^[a-z0-9][a-z0-9._-]*@utem\.edu\.my$/.test(e)) return 'lecturer';
+  return null;
+}
+
+const PW_RULES = [
+  ['At least 8 characters', (p) => p.length >= 8],
+  ['An uppercase letter', (p) => /[A-Z]/.test(p)],
+  ['A lowercase letter', (p) => /[a-z]/.test(p)],
+  ['A number', (p) => /\d/.test(p)],
+];
+export function passwordProblem(p) {
+  const missing = PW_RULES.filter(([, ok]) => !ok(p)).map(([t]) => t.toLowerCase());
+  return missing.length ? `Password still needs: ${missing.join(', ')}.` : null;
+}
+export function mountPasswordMeter(input) {
+  const box = document.createElement('div');
+  box.className = 'pw-meter';
+  box.innerHTML = `<div class="pw-bar" aria-hidden="true"><span></span></div><div class="pw-label" aria-live="polite"></div>
+    <ul>${PW_RULES.map(([t]) => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  input.after(box);
+  const items = [...box.querySelectorAll('li')];
+  const update = () => {
+    const p = input.value;
+    const passed = PW_RULES.map(([, ok]) => ok(p));
+    const n = passed.filter(Boolean).length;
+    let level = 0;
+    if (p) level = n < 3 ? 1 : n < 4 ? 2 : (p.length >= 12 || /[^A-Za-z0-9]/.test(p)) ? 4 : 3;
+    box.dataset.level = level;
+    box.querySelector('.pw-label').textContent = ['', 'Weak', 'Fair', 'Good', 'Strong'][level];
+    items.forEach((li, i) => li.classList.toggle('ok', passed[i]));
+  };
+  input.addEventListener('input', update);
+  input.form?.addEventListener('reset', () => setTimeout(update));
+  update();
 }
