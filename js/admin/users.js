@@ -10,8 +10,7 @@ const me = await requireRole(['admin']);
 if (me) init();
 
 function init() {
-  $('#page').innerHTML = `<div class="page-head"><div><h1 class="page-title">Users & roles</h1>
-    <p class="text-muted-wf m-0">Roles are set automatically from the UTeM email at registration..</p></div></div>
+    $('#page').innerHTML = `<div class="page-head"><div><h1 class="page-title">Users & roles</h1></div></div>
     <section class="card-wf glass"><div class="toolbar">
       <div class="chip-row" role="group" aria-label="Filter by role">${['all', 'student', 'lecturer', 'admin'].map((r) => `<button type="button" class="chip" data-role="${r}" aria-pressed="${r === 'all'}">${r === 'all' ? 'All' : ROLE_LABEL[r]}</button>`).join('')}</div>
       <div class="search-field sm"><input type="search" id="uSearch" placeholder="Search name or email…" aria-label="Search users"></div>
