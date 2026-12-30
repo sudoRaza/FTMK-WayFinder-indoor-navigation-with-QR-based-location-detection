@@ -13,40 +13,50 @@
 <body>
 <div id="app-header"></div>
 <main id="main" class="container-wf">
-  <section class="hero glass">
+  <section class="card-wf glass trip-card" aria-labelledby="greeting">
     <p class="eyebrow"><span data-icon="building"></span>FTMK · UTeM</p>
-    <h1 id="greeting">Welcome to FTMK</h1>
-    <p class="text-muted-wf">Where do you need to go today?</p>
-    <form id="heroSearch" role="search" class="search-wrap" autocomplete="off">
-      <div class="search-field">
-        <span data-icon="search"></span>
-        <input id="destInput" type="search" placeholder="Room, lab, lecture room, lecturer…" aria-label="Search for a destination" enterkeyhint="search">
-        <button type="submit" class="search-go" aria-label="Search"><span data-icon="nav"></span></button>
-      </div>
-      <ul id="destResults" class="result-list" hidden></ul>
-    </form>
-    <div class="action-grid mt-3">
-      <a class="action-tile accent" href="scan-qr.html"><span class="tile-ico"><span data-icon="qr"></span></span><span><strong>Scan QR</strong><span class="sub">Use a checkpoint to set where you are</span></span></a>
-      <button type="button" class="action-tile" id="manualBtn"><span class="tile-ico"><span data-icon="pin"></span></span><span><strong>Select location manually</strong><span class="sub">No QR nearby? Pick a known room or area</span></span></button>
-    </div>
-  </section>
+    <h1 class="page-title" id="greeting">Welcome to FTMK</h1>
+    <p class="text-muted-wf mb-2">Find your way in two steps.</p>
 
-  <div class="grid-2">
-    <section class="card-wf glass status-card" id="startCard" aria-labelledby="startH">
-      <div class="d-flex justify-content-between align-items-start gap-2">
-        <div class="kv-label" id="startH"><span class="dot"></span>Current location</div>
-        <button type="button" class="btn-wf btn-ghost btn-sm-wf" id="clearStartBtn" hidden>Clear</button>
+    <form id="tripForm" autocomplete="off" novalidate>
+      <div class="trip-step" id="destStep">
+        <span class="trip-num" id="destNum" aria-hidden="true">1</span>
+        <div class="trip-body">
+          <label class="trip-label" for="destInput">Where do you want to go?</label>
+          <div class="search-wrap" id="destPick">
+            <div class="search-field">
+              <span data-icon="search"></span>
+              <input id="destInput" type="search" placeholder="Room, lab or lecturer name" enterkeyhint="search">
+            </div>
+            <ul id="destResults" class="result-list" hidden></ul>
+          </div>
+          <div id="destDone" hidden>
+            <div class="status-value" id="destValue"></div>
+            <div class="small text-muted-wf" id="destMeta"></div>
+          </div>
+        </div>
+        <button type="button" class="btn-wf btn-ghost btn-sm-wf" id="destChange" aria-label="Change destination" hidden>Change</button>
       </div>
-      <div class="status-value" id="startValue">Not set</div>
-      <div class="small text-muted-wf" id="startMeta"></div>
-    </section>
-    <section class="card-wf glass status-card" id="destCard" aria-labelledby="destH">
-      <div class="kv-label" id="destH"><span class="dot"></span>Destination</div>
-      <div class="status-value" id="destValue">Not chosen</div>
-      <div class="small text-muted-wf" id="destMeta"></div>
-      <button type="button" id="findBtn" class="btn-wf btn-primary-wf w-100 mt-3"><span data-icon="route"></span>Find route</button>
-    </section>
-  </div>
+
+      <div class="trip-step" id="startStep">
+        <span class="trip-num" id="startNum" aria-hidden="true">2</span>
+        <div class="trip-body">
+          <div class="trip-label">Where are you now?</div>
+          <div class="btn-row trip-actions" id="startPick">
+            <a class="btn-wf btn-accent-wf" id="scanLink" href="scan-qr.html"><span data-icon="qr"></span>Scan QR</a>
+            <button type="button" class="btn-wf btn-ghost" id="manualBtn"><span data-icon="pin"></span>Choose from list</button>
+          </div>
+          <div id="startDone" hidden>
+            <div class="status-value" id="startValue"></div>
+            <div class="small text-muted-wf" id="startMeta"></div>
+          </div>
+        </div>
+        <button type="button" class="btn-wf btn-ghost btn-sm-wf" id="startChange" aria-label="Change current location" hidden>Change</button>
+      </div>
+
+      <button type="submit" id="findBtn" class="btn-wf btn-primary-wf btn-lg-wf w-100"><span data-icon="route"></span>Find route</button>
+    </form>
+  </section>
 
   <section class="card-wf glass" id="lecturerPanel" hidden aria-labelledby="todayH">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">

@@ -242,3 +242,14 @@ fieldset legend.form-label { font-size: 0.9rem; }
 .pw-meter li::before { content: "○ "; }
 .pw-meter li.ok { color: var(--wf-success); }
 .pw-meter li.ok::before { content: "✓ "; }
+
+/* Home: two-step route card */
+.trip-card { position: relative; z-index: 2; padding: 22px 18px; }
+.trip-step { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; }
+.trip-step + .trip-step { border-top: 1px solid var(--wf-border); }
+.trip-num { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--wf-navy-950); color: var(--wf-yellow); font-weight: 800; font-size: 0.9rem; }
+.trip-step.is-done .trip-num { background: var(--wf-success-soft); color: var(--wf-success); }
+.trip-body { flex: 1; min-width: 0; }
+.trip-label { display: block; margin: 4px 0 10px; font-weight: 700; color: var(--wf-navy-950); }
+.trip-step.is-done .trip-label { margin: 0; font-weight: 600; font-size: 0.85rem; color: var(--wf-muted); }
+.trip-actions .btn-wf { flex: 1 1 150px; }
